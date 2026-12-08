@@ -447,3 +447,38 @@ def render_writeup(project: Project, body_html: str) -> str:
         body,
         "../",
     )
+
+
+README_START = "<!-- projects:start -->"
+README_END = "<!-- projects:end -->"
+
+
+def render_readme_section(projects: list[Project]) -> str:
+    """Return the text that goes between the README markers (featured projects only)."""
+    entries = []
+    for p in projects:
+        if not p.featured:
+            continue
+        url = p.repo or f"{SITE_URL}/projects/{p.slug}.html"
+        entries.append(f"**[{p.name}]({url})** -- {p.one_liner}")
+    return "\n" + "\n\n".join(entries) + "\n"
+
+
+def update_readme(readme_path: Path, projects: list[Project]) -> bool:
+    """Replace the text between the markers; return True if the file changed."""
+    text = readme_path.read_text(encoding="utf-8")
+    start = text.find(README_START)
+    end = text.find(README_END, start + len(README_START)) if start != -1 else -1
+    if start == -1 or end == -1:
+        raise ProjectsError(
+            f"{readme_path}: missing {README_START} / {README_END} markers"
+        )
+    new_text = (
+        text[: start + len(README_START)]
+        + render_readme_section(projects)
+        + text[end:]
+    )
+    if new_text == text:
+        return False
+    readme_path.write_text(new_text, encoding="utf-8")
+    return True

@@ -12,7 +12,9 @@ from build_projects import (  # noqa: E402
     load_projects,
     markdown_to_html,
     render_catalogue,
+    render_readme_section,
     render_writeup,
+    update_readme,
 )
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -161,6 +163,33 @@ class RenderWriteupTests(unittest.TestCase):
     def test_no_repo_omits_repo_link(self):
         beta = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[1]
         self.assertNotIn('class="catalogue-github"', render_writeup(beta, "<p>x</p>"))
+
+
+class ReadmeTests(unittest.TestCase):
+
+    def test_only_featured_projects_listed(self):
+        section = render_readme_section(load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups"))
+        self.assertIn("**[Alpha](", section)
+        self.assertNotIn("Beta", section)
+
+    def test_no_repo_links_to_writeup_page(self):
+        p = Project(slug="gamma", name="Gamma", one_liner="g", status="done", started="2026-01",
+                    stack=(), repo=None, writeup=True, thumb=None, featured=True)
+        self.assertIn("(https://noahfoster2174.github.io/projects/gamma.html)", render_readme_section([p]))
+
+    def test_update_replaces_between_markers_and_reports_change(self):
+        path = write_tmp("# Me\n\n<!-- projects:start -->\nold\n<!-- projects:end -->\n\n## Links\n")
+        projects = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")
+        self.assertTrue(update_readme(path, projects))
+        text = path.read_text()
+        self.assertNotIn("old", text)
+        self.assertIn("## Links", text)
+        self.assertFalse(update_readme(path, projects))
+
+    def test_missing_markers_fail_naming_path(self):
+        path = write_tmp("# Me\n")
+        with self.assertRaisesRegex(ProjectsError, str(path)):
+            update_readme(path, [])
 
 
 if __name__ == "__main__":
