@@ -60,7 +60,7 @@ one_liner = "Watches New York screening sites and my email, then requests free t
 status = "running"
 started = "2026-10"
 stack = ["Bun", "TypeScript", "SQLite", "Playwright", "Telegram"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]

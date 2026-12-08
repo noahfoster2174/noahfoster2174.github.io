@@ -1,0 +1,9 @@
+I was checking two sites by hand, 1iota and Advance Screenings, for NYC screenings, premieres and tapings, and I kept missing drops because I was at work. The goal I wrote down was to stop checking by hand and never miss a New York drop. I also wanted to be able to audit everything the bot did for me.
+
+Every five minutes it looks at both sites and at my Gmail, since studios and ticketing sites email codes, invites and results. Free first come tickets on 1iota get requested automatically, two by default. Contests, redeem codes, paid tickets and anything from a site it has no adapter for show up as a Telegram card with buttons. Each batch of requests arrives as one card with Keep and Drop. Drop cancels the request, and anything I leave undecided comes back in the daily brief at 8 AM. It never buys anything. It links me to checkout and I do that part. I only watch Manhattan and Brooklyn.
+
+The first version of the request step filled out the form by hand. We redid it in November so it stopped doing that. Signing in reliably took longer than anything else in the project. Smaller things bit too. Telegram rejected replies when a movie title looked like an HTML tag. And I changed one word. The bot used to say "booked" and now says "requested, in the queue," because a request is a place in line, not a ticket.
+
+The boring part is the audit log, one line per decision. The fun part is the Keep and Drop cards, where I can undo a whole batch with one tap. It also ships in shadow mode, where the automatic requests only become cards and the buttons do a dry run, which let me trust it before it did anything.
+
+It runs on my MacBook as a LaunchAgent, written in Bun and TypeScript with SQLite, and it holds a Chrome window open that I'm not supposed to close. Closing it stops the daemon and launchd restarts it. The latest change was making it far quieter. Tapings now go in the daily brief and there are no reminders.
