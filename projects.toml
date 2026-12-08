@@ -70,7 +70,7 @@ one_liner = "Watches four NYRR volunteer events for a reopened slot and signs me
 status = "running"
 started = "2026-11"
 stack = ["Bun", "TypeScript", "Playwright", "Telegram"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]
