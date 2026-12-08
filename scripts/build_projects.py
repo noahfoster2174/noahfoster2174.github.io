@@ -136,7 +136,23 @@ SHARED_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0;
     .curtain.enter { animation: curtainEnter 0.45s cubic-bezier(0.77,0,0.18,1) forwards; }
     .curtain.exit  { animation: curtainExit  0.35s cubic-bezier(0.77,0,0.18,1) forwards; pointer-events: all; }
     @keyframes curtainEnter { from { transform: translateY(0); } to { transform: translateY(-100%); } }
-    @keyframes curtainExit  { from { transform: translateY(-100%); } to { transform: translateY(0); } }"""
+    @keyframes curtainExit  { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    /* ── Status badge and repo link (shared by catalogue and write-ups) ── */
+    .status-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+    }
+    .status-badge--running { background: rgba(45,106,79,0.1); color: var(--accent); }
+    .status-badge--building { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .status-badge--done { background: var(--dark); color: var(--light-text); }
+    .status-badge--paused { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+    .catalogue-github { font-size: 0.75rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
+    .catalogue-github:hover { color: var(--accent); }"""
 
 CATALOGUE_CSS = r"""    /* ── Catalogue ── */
     .catalogue-section { padding: 3.5rem 0; }
@@ -169,22 +185,7 @@ CATALOGUE_CSS = r"""    /* ── Catalogue ── */
       margin-bottom: 0.3rem;
     }
     .catalogue-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.6rem; line-height: 1.6; }
-    .status-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-    }
-    .status-badge--running { background: rgba(45,106,79,0.1); color: var(--accent); }
-    .status-badge--building { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .status-badge--done { background: var(--dark); color: var(--light-text); }
-    .status-badge--paused { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
     .catalogue-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .catalogue-github { font-size: 0.75rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
-    .catalogue-github:hover { color: var(--accent); }
     .catalogue-readmore { font-size: 0.75rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
     .catalogue-readmore:hover { color: var(--accent); }
     /* Optional thumbnail column — only on items that have a real screenshot */

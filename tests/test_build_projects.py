@@ -131,10 +131,6 @@ class RenderCatalogueTests(unittest.TestCase):
         self.assertIn("A &amp; B &lt;c&gt;", render_catalogue([p]))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class RenderWriteupTests(unittest.TestCase):
     def setUp(self):
         self.alpha = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[0]
@@ -158,6 +154,14 @@ class RenderWriteupTests(unittest.TestCase):
         self.assertIn("2 &lt; 3", self.html)
         self.assertIn("&amp; ampersand", self.html)
 
+    def test_badge_and_repo_link_styles_are_present(self):
+        self.assertIn(".status-badge--running", self.html)
+        self.assertIn(".catalogue-github {", self.html.split("</style>")[0])
+
     def test_no_repo_omits_repo_link(self):
         beta = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[1]
-        self.assertNotIn("catalogue-github", render_writeup(beta, "<p>x</p>"))
+        self.assertNotIn('class="catalogue-github"', render_writeup(beta, "<p>x</p>"))
+
+
+if __name__ == "__main__":
+    unittest.main()
