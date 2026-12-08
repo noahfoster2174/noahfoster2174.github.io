@@ -17,7 +17,7 @@ status = "running"
 started = "2026-07"
 stack = ["Docker", "Radarr", "Python", "Ollama"]
 repo = "https://github.com/noahfoster2174/media-stack"
-writeup = false
+writeup = true
 featured = true
 
 [[project]]
