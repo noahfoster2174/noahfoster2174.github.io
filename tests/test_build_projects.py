@@ -5,7 +5,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from build_projects import ProjectsError, load_projects  # noqa: E402
+from build_projects import (  # noqa: E402
+    GENERATED_COMMENT,
+    Project,
+    ProjectsError,
+    load_projects,
+    render_catalogue,
+)
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -87,6 +93,40 @@ class LoadProjectsTests(unittest.TestCase):
     def test_missing_required_field_fails(self):
         with self.assertRaisesRegex(ProjectsError, "one_liner"):
             load_projects(write_tmp(NO_ONE_LINER_TOML), FIXTURES / "writeups")
+
+
+class RenderCatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.html = render_catalogue(load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups"))
+
+    def test_generated_comment_is_line_two(self):
+        self.assertEqual(self.html.splitlines()[1], GENERATED_COMMENT)
+
+    def test_lists_projects_in_order_with_zero_padded_numbers(self):
+        self.assertLess(self.html.index("alpha"), self.html.index("beta"))
+        self.assertIn('<span class="catalogue-num" aria-hidden="true">01</span>', self.html)
+        self.assertIn('<span class="catalogue-num" aria-hidden="true">02</span>', self.html)
+
+    def test_status_badges_use_four_classes_and_labels(self):
+        self.assertIn('class="status-badge status-badge--running">Running<', self.html)
+        self.assertIn('class="status-badge status-badge--paused">Paused<', self.html)
+
+    def test_writeup_link_only_when_writeup_true(self):
+        self.assertIn('href="projects/alpha.html"', self.html)
+        self.assertNotIn('href="projects/beta.html"', self.html)
+
+    def test_repo_link_only_when_repo_set(self):
+        self.assertIn('href="https://github.com/noahfoster2174/alpha"', self.html)
+        self.assertEqual(self.html.count('class="catalogue-github"'), 1)
+
+    def test_deterministic(self):
+        again = render_catalogue(load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups"))
+        self.assertEqual(self.html, again)
+
+    def test_escapes_text_fields(self):
+        p = Project(slug="x", name="A & B <c>", one_liner="q", status="done", started="2026-01",
+                    stack=(), repo=None, writeup=False, thumb=None, featured=False)
+        self.assertIn("A &amp; B &lt;c&gt;", render_catalogue([p]))
 
 
 if __name__ == "__main__":
