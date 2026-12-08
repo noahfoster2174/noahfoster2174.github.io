@@ -86,11 +86,11 @@ featured = false
 [[project]]
 slug = "hyrox-watcher"
 name = "Hyrox 2027 Watcher"
-one_liner = "Built to watch HYROX pages and ticket trackers for New York 2027 tickets, then alert both phones."
+one_liner = "Watches HYROX pages and ticket trackers for New York 2027 tickets and alerts both our phones."
 status = "building"
 started = "2026-12"
 stack = ["Python", "uv", "SQLite", "Playwright", "ntfy"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]
