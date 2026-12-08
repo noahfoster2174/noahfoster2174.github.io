@@ -10,7 +10,9 @@ from build_projects import (  # noqa: E402
     Project,
     ProjectsError,
     load_projects,
+    markdown_to_html,
     render_catalogue,
+    render_writeup,
 )
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -131,3 +133,31 @@ class RenderCatalogueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RenderWriteupTests(unittest.TestCase):
+    def setUp(self):
+        self.alpha = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[0]
+        body = markdown_to_html((FIXTURES / "writeups/alpha.md").read_text())
+        self.html = render_writeup(self.alpha, body)
+
+    def test_generated_comment_is_line_two(self):
+        self.assertEqual(self.html.splitlines()[1], GENERATED_COMMENT)
+
+    def test_links_are_relative_to_parent(self):
+        self.assertIn('href="../projects.html"', self.html)
+        self.assertIn('href="../index.html"', self.html)
+        self.assertIn('content="https://noahfoster2174.github.io/projects/alpha.html"', self.html)
+
+    def test_facts_strip_has_status_started_stack_and_repo(self):
+        for s in ["Running", "2026-07", "Python", "SQLite", "https://github.com/noahfoster2174/alpha"]:
+            self.assertIn(s, self.html)
+
+    def test_markdown_body_rendered(self):
+        self.assertIn("<h1>Not a header</h1>", self.html)
+        self.assertIn("2 &lt; 3", self.html)
+        self.assertIn("&amp; ampersand", self.html)
+
+    def test_no_repo_omits_repo_link(self):
+        beta = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[1]
+        self.assertNotIn("catalogue-github", render_writeup(beta, "<p>x</p>"))

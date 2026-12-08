@@ -383,3 +383,66 @@ def render_catalogue(projects: list[Project]) -> str:
         body,
         "",
     )
+
+
+WRITEUP_CSS = """
+    .writeup { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem; }
+    .writeup-back { display: inline-block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
+    .writeup-back:hover { color: var(--accent); }
+    .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; }
+    .writeup-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2.5rem; font-size: .85rem; color: var(--muted); }
+    .pill { font-size: .75rem; padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 9999px; color: var(--muted); }
+    .writeup-body p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; }
+    .writeup-body a { color: var(--accent); }
+    .writeup-body h1, .writeup-body h2, .writeup-body h3 { font-family: 'Spectral', serif; margin: 2rem 0 .75rem; }
+    .writeup-body img { max-width: 100%; border: 1px solid var(--border); }
+    .writeup-body code { background: var(--surface); padding: .1rem .35rem; font-size: .9em; }
+"""
+
+
+def markdown_to_html(text: str) -> str:
+    """Convert markdown to HTML with no extensions, so punctuation is never rewritten."""
+    try:
+        import markdown
+    except ImportError:
+        raise ProjectsError(
+            "markdown package missing: run python3 -m pip install -r requirements.txt"
+        ) from None
+    return markdown.markdown(text)
+
+
+def render_writeup(project: Project, body_html: str) -> str:
+    """Return the full projects/<slug>.html document. `body_html` is inserted raw."""
+    e = html.escape
+    facts = [
+        f'<span class="status-badge status-badge--{project.status}">'
+        f"{STATUS_LABELS[project.status]}</span>",
+        f"<span>Started {e(project.started)}</span>",
+    ]
+    facts += [f'<span class="pill">{e(item)}</span>' for item in project.stack]
+    if project.repo:
+        facts.append(
+            f'<a href="{e(project.repo)}" target="_blank" rel="noopener noreferrer" '
+            f'class="catalogue-github">GitHub &nearr;</a>'
+        )
+    facts_html = "\n          ".join(facts)
+    body = f"""  <main id="main-content">
+    <article class="writeup fade-in">
+      <a href="../projects.html" class="writeup-back">&larr; All projects</a>
+      <h1 class="writeup-title">{e(project.name)}</h1>
+      <div class="writeup-facts">
+          {facts_html}
+      </div>
+      <div class="writeup-body">
+{body_html}
+      </div>
+    </article>
+  </main>"""
+    return page_shell(
+        f"{project.name} — Noah Foster",
+        project.one_liner,
+        f"projects/{project.slug}.html",
+        WRITEUP_CSS,
+        body,
+        "../",
+    )
