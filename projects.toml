@@ -6,7 +6,7 @@ status = "running"
 started = "2026-07"
 stack = ["Python", "Gmail API", "SQLite", "GitHub Actions", "Playwright"]
 repo = "https://github.com/noahfoster2174/gmail-inbox-automation"
-writeup = false
+writeup = true
 featured = true
 
 [[project]]
