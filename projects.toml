@@ -80,7 +80,7 @@ one_liner = "Alerts both our phones when a table for two opens at Mama's Fish Ho
 status = "building"
 started = "2026-12"
 stack = ["Python", "GitHub Actions", "ntfy"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]
