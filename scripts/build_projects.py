@@ -418,7 +418,7 @@ WRITEUP_CSS = """
     .writeup-back { display: inline-block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
     .writeup-back:hover { color: var(--accent); }
     .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; overflow-wrap: anywhere; }
-    @media (max-width: 600px) { .writeup-title { font-size: 1.7rem; } }
+    @media (max-width: 600px) { .writeup-title { font-size: 1.45rem; } }
     .writeup-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2.5rem; font-size: .85rem; color: var(--muted); }
     .pill { font-size: .75rem; padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 9999px; color: var(--muted); }
     .writeup-body p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; }
