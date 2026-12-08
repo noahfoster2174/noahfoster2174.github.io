@@ -531,7 +531,11 @@ def _plan(root: Path, readme: Path | None):
     slugs = {p.slug for p in projects}
     stale = []
     if pages_dir.is_dir():
-        stale = sorted(f for f in pages_dir.glob("*.html") if f.stem not in slugs)
+        stale = sorted(
+            f
+            for f in pages_dir.glob("*.html")
+            if (f.is_file() or f.is_symlink()) and f.stem not in slugs
+        )
     if readme is not None:
         with open(readme, encoding="utf-8", newline="") as f:
             text = f.read()

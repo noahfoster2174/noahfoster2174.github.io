@@ -241,6 +241,16 @@ class ReadmeTests(unittest.TestCase):
             update_readme(path, [])
 
 
+def quiet_main(argv):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return main(argv)
+
+
+def quiet_build(root, readme):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return build(root, readme=readme)
+
+
 class BuildTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -250,7 +260,7 @@ class BuildTests(unittest.TestCase):
         shutil.copytree(FIXTURES / "writeups", self.root / "writeups")
 
     def test_writes_catalogue_and_writeup_pages(self):
-        build(self.root, readme=None)
+        quiet_build(self.root, None)
         self.assertTrue((self.root / "projects.html").exists())
         self.assertTrue((self.root / "projects/alpha.html").exists())
         self.assertFalse((self.root / "projects/beta.html").exists())
@@ -258,28 +268,45 @@ class BuildTests(unittest.TestCase):
     def test_removes_stale_pages(self):
         (self.root / "projects").mkdir()
         (self.root / "projects/old.html").write_text("stale")
-        build(self.root, readme=None)
+        quiet_build(self.root, None)
         self.assertFalse((self.root / "projects/old.html").exists())
 
     def test_two_runs_are_byte_identical(self):
-        build(self.root, readme=None)
+        quiet_build(self.root, None)
         first = (self.root / "projects.html").read_bytes(), (self.root / "projects/alpha.html").read_bytes()
-        build(self.root, readme=None)
+        quiet_build(self.root, None)
         self.assertEqual(first, ((self.root / "projects.html").read_bytes(), (self.root / "projects/alpha.html").read_bytes()))
 
     def test_check_mode_exits_1_when_outputs_differ_and_0_when_current(self):
-        self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
-        self.assertEqual(main(["--root", str(self.root)]), 0)
-        self.assertEqual(main(["--root", str(self.root), "--check"]), 0)
+        self.assertEqual(quiet_main(["--root", str(self.root), "--check"]), 1)
+        self.assertEqual(quiet_main(["--root", str(self.root)]), 0)
+        self.assertEqual(quiet_main(["--root", str(self.root), "--check"]), 0)
 
     def test_check_mode_with_crlf_readme_does_not_rewrite_it(self):
         readme = self.root / "README.md"
         readme.write_bytes(b"# Me\r\n<!-- projects:start -->\r\n<!-- projects:end -->\r\n")
-        main(["--root", str(self.root), "--readme", str(readme)])
+        quiet_main(["--root", str(self.root), "--readme", str(readme)])
         before = readme.read_bytes()
         self.assertIn(b"\r\n", before)
-        self.assertEqual(main(["--root", str(self.root), "--readme", str(readme), "--check"]), 0)
+        self.assertEqual(quiet_main(["--root", str(self.root), "--readme", str(readme), "--check"]), 0)
         self.assertEqual(readme.read_bytes(), before)
+
+    def test_stale_sweep_only_removes_stale_html_files(self):
+        pages = self.root / "projects"
+        (pages / "dir.html").mkdir(parents=True)
+        (pages / "notes.txt").write_text("keep")
+        (pages / "alpha.html").write_text("old alpha")
+        (pages / "old.html").write_text("stale")
+        (self.root / "other.html").write_text("outside")
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
+        self.assertNotIn("dir.html", err.getvalue())
+        quiet_build(self.root, None)
+        self.assertTrue((pages / "dir.html").is_dir())
+        self.assertTrue((pages / "notes.txt").exists())
+        self.assertTrue((pages / "alpha.html").exists())
+        self.assertTrue((self.root / "other.html").exists())
+        self.assertFalse((pages / "old.html").exists())
 
     def test_validation_error_exits_2_with_message(self):
         (self.root / "projects.toml").write_text(BAD_STATUS_TOML)
