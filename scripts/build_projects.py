@@ -8,8 +8,10 @@ so a typo never ships as a half-rendered page.
 
 Test locally: python3 -m unittest discover -s tests -v
 """
+import argparse
 import html
 import re
+import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -464,21 +466,100 @@ def render_readme_section(projects: list[Project]) -> str:
     return "\n" + "\n\n".join(entries) + "\n"
 
 
-def update_readme(readme_path: Path, projects: list[Project]) -> bool:
-    """Replace the text between the markers; return True if the file changed."""
-    text = readme_path.read_text(encoding="utf-8")
+def _splice_readme(readme_path: Path, text: str, projects: list[Project]) -> str:
     start = text.find(README_START)
     end = text.find(README_END, start + len(README_START)) if start != -1 else -1
     if start == -1 or end == -1:
         raise ProjectsError(
             f"{readme_path}: missing {README_START} / {README_END} markers"
         )
-    new_text = (
+    return (
         text[: start + len(README_START)]
         + render_readme_section(projects)
         + text[end:]
     )
+
+
+def update_readme(readme_path: Path, projects: list[Project]) -> bool:
+    """Replace the text between the markers; return True if the file changed."""
+    text = readme_path.read_text(encoding="utf-8")
+    new_text = _splice_readme(readme_path, text, projects)
     if new_text == text:
         return False
     readme_path.write_text(new_text, encoding="utf-8")
     return True
+
+
+def _plan(root: Path, readme: Path | None):
+    """Compute (files to write as {path: text}, stale files to delete) in memory."""
+    root = Path(root)
+    projects = load_projects(root / "projects.toml", root / "writeups")
+    outputs = {root / "projects.html": render_catalogue(projects)}
+    for p in projects:
+        if p.writeup:
+            md = (root / "writeups" / f"{p.slug}.md").read_text(encoding="utf-8")
+            outputs[root / "projects" / f"{p.slug}.html"] = render_writeup(
+                p, markdown_to_html(md)
+            )
+    pages_dir = root / "projects"
+    slugs = {p.slug for p in projects}
+    stale = []
+    if pages_dir.is_dir():
+        stale = sorted(f for f in pages_dir.glob("*.html") if f.stem not in slugs)
+    if readme is not None:
+        text = readme.read_text(encoding="utf-8")
+        outputs[readme] = _splice_readme(readme, text, projects)
+    return outputs, stale
+
+
+def _differs(path: Path, text: str) -> bool:
+    if not path.is_file():
+        return True
+    return path.read_bytes() != text.encode("utf-8")
+
+
+def build(root: Path, readme: Path | None) -> list[Path]:
+    """Write all generated pages; return the paths written or deleted."""
+    outputs, stale = _plan(root, readme)
+    changed = []
+    for path, text in outputs.items():
+        if not _differs(path, text):
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        changed.append(path)
+    for path in stale:
+        path.unlink()
+        changed.append(path)
+    return changed
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--root", type=Path, default=Path(__file__).resolve().parents[1],
+        help="site root containing projects.toml (default: repo root)",
+    )
+    parser.add_argument("--readme", type=Path, help="README to update between markers")
+    parser.add_argument(
+        "--check", action="store_true",
+        help="write nothing; exit 1 if any generated file is out of date",
+    )
+    args = parser.parse_args(argv)
+    try:
+        if args.check:
+            outputs, stale = _plan(args.root, args.readme)
+            out_of_date = [p for p, t in outputs.items() if _differs(p, t)] + stale
+            for path in out_of_date:
+                print(f"out of date: {path}", file=sys.stderr)
+            return 1 if out_of_date else 0
+        for path in build(args.root, args.readme):
+            print(f"updated {path}")
+    except ProjectsError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

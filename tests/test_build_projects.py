@@ -1,3 +1,6 @@
+import contextlib
+import io
+import shutil
 import sys
 import tempfile
 import unittest
@@ -9,7 +12,9 @@ from build_projects import (  # noqa: E402
     GENERATED_COMMENT,
     Project,
     ProjectsError,
+    build,
     load_projects,
+    main,
     markdown_to_html,
     render_catalogue,
     render_readme_section,
@@ -190,6 +195,42 @@ class ReadmeTests(unittest.TestCase):
         path = write_tmp("# Me\n")
         with self.assertRaisesRegex(ProjectsError, str(path)):
             update_readme(path, [])
+
+
+class BuildTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        shutil.copy(FIXTURES / "projects.toml", self.root / "projects.toml")
+        shutil.copytree(FIXTURES / "writeups", self.root / "writeups")
+
+    def test_writes_catalogue_and_writeup_pages(self):
+        build(self.root, readme=None)
+        self.assertTrue((self.root / "projects.html").exists())
+        self.assertTrue((self.root / "projects/alpha.html").exists())
+        self.assertFalse((self.root / "projects/beta.html").exists())
+
+    def test_removes_stale_pages(self):
+        (self.root / "projects").mkdir()
+        (self.root / "projects/old.html").write_text("stale")
+        build(self.root, readme=None)
+        self.assertFalse((self.root / "projects/old.html").exists())
+
+    def test_two_runs_are_byte_identical(self):
+        build(self.root, readme=None)
+        first = (self.root / "projects.html").read_bytes(), (self.root / "projects/alpha.html").read_bytes()
+        build(self.root, readme=None)
+        self.assertEqual(first, ((self.root / "projects.html").read_bytes(), (self.root / "projects/alpha.html").read_bytes()))
+
+    def test_check_mode_exits_1_when_outputs_differ_and_0_when_current(self):
+        self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
+        self.assertEqual(main(["--root", str(self.root)]), 0)
+        self.assertEqual(main(["--root", str(self.root), "--check"]), 0)
+
+    def test_validation_error_exits_2_with_message(self):
+        (self.root / "projects.toml").write_text(BAD_STATUS_TOML)
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(["--root", str(self.root)]), 2)
+        self.assertIn("status", err.getvalue())
 
 
 if __name__ == "__main__":
