@@ -404,7 +404,7 @@ def render_catalogue(projects: list[Project]) -> str:
   </main>"""
     return page_shell(
         "Projects — Noah Foster",
-        "Projects by Noah Foster — web apps, automation tools, and financial modeling systems.",
+        "Projects by Noah Foster. Things built with Claude Code: inbox automation, watchers, media tools, and this site.",
         "projects.html",
         CATALOGUE_CSS,
         body,

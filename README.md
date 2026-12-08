@@ -9,7 +9,8 @@ Personal portfolio site. Live at **[noahfoster2174.github.io](https://noahfoster
 - Strava run data via GitHub Actions (every 6h → `strava.json` last-5-runs + `strava-history.json` full history feeding the weekly mileage graph)
 - Letterboxd film log via GitHub Actions (every 6h → `letterboxd.json`; the feed section hides itself while the log is empty)
 - GitHub commit activity via GitHub Actions (every 6h → `github.json`, Noah-authored commits only)
-- Health check via GitHub Actions (Mon+Thu): fails loudly — and GitHub emails the owner — if pages aren't 200, any JSON is invalid, or `strava.json` hasn't been committed in 7 days. Test it: dispatch with `max_age_days: 0`.
+- Project pages via GitHub Actions (on push to `projects.toml`, `writeups/`, or the generator → `projects.html` + `projects/<slug>.html`; `markdown` is a build-time dependency only)
+- Health check via GitHub Actions (Mon+Thu): fails loudly — and GitHub emails the owner — if pages aren't 200, any JSON is invalid, `strava.json` hasn't been committed in 7 days, or a project write-up or repo link is dead. Test it: dispatch with `max_age_days: 0`.
 
 ## Pages
 
@@ -17,7 +18,8 @@ Personal portfolio site. Live at **[noahfoster2174.github.io](https://noahfoster
 |------|-------------|
 | `index.html` | Homepage — a title card: name and links, nothing else |
 | `about.html` | Stat blocks + experience timeline + skills (no bio paragraphs) |
-| `projects.html` | Project cards |
+| `projects.html` | Project cards — generated from `projects.toml`; don't edit by hand |
+| `projects/<slug>.html` | Project write-ups — generated from `writeups/<slug>.md` |
 | `feed.html` | Live Strava training graph + Currently Building + Letterboxd film log |
 
 ## Local development
@@ -40,6 +42,18 @@ Recent films are cached in `letterboxd.json` by `.github/workflows/letterboxd.ym
 ## GitHub activity integration
 
 `.github/workflows/github.yml` runs `scripts/build_github_json.py` (built-in `GITHUB_TOKEN`, no extra secrets) to cache recent Noah-authored commits per repo in `github.json`. Bot commits from the data pipelines are excluded, so the "Currently Building" signals on the feed reflect real work. Scheduled crons are staggered (`:00` Strava, `:30` Letterboxd, `:45` GitHub) and every workflow rebases before pushing to avoid races.
+
+## Projects pipeline
+
+`projects.toml` lists the projects; optional write-ups live in `writeups/<slug>.md`. `scripts/build_projects.py` renders `projects.html` and `projects/<slug>.html`, and `.github/workflows/projects.yml` runs the tests and then regenerates and commits them on push. The system Python blocks pip, so use a project venv locally:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/build_projects.py            # regenerate the site pages
+.venv/bin/python scripts/build_projects.py --check    # exit non-zero if generated files are stale
+.venv/bin/python scripts/build_projects.py --readme ~/noahfoster2174/README.md   # profile README projects section
+```
 
 ## Profile photo
 
