@@ -100,7 +100,7 @@ one_liner = "A Notion system that writes me a morning brief with readiness, toda
 status = "running"
 started = "2026-05"
 stack = ["Notion", "Claude Code", "Python", "Google Calendar", "Oura"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]
