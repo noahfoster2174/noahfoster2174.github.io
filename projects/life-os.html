@@ -76,7 +76,8 @@
     .writeup { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem; }
     .writeup-back { display: inline-block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
     .writeup-back:hover { color: var(--accent); }
-    .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; }
+    .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { .writeup-title { font-size: 1.7rem; } }
     .writeup-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2.5rem; font-size: .85rem; color: var(--muted); }
     .pill { font-size: .75rem; padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 9999px; color: var(--muted); }
     .writeup-body p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; }
@@ -119,7 +120,7 @@
       </div>
       <div class="writeup-body">
 <p>Notion is where I keep the structure of my life. The point of the Claude Code commands on top of it is that I type a slash command and the record gets written, instead of opening Notion and filling in fields. It's on version 2.0.</p>
-<p>The morning brief was built to be one message of 12 lines or fewer. The brief gives me my Oura readiness, today's calendar and my top priority, which is the next action on the highest priority active project in my Notion Projects database. The sleep part is gated, so a readiness of 80 or more is green and anything under 50 means rest. It flags what it sees and never overrides me. The message ends with "Your call."</p>
+<p>The morning brief was built to be one message of 12 lines or fewer. The brief gives me my Oura readiness, today's calendar and my top priority, which is the next action on whatever project I've marked highest priority in Notion. The sleep part is gated, so a readiness of 80 or more is green and anything under 50 means rest. It flags what it sees and never overrides me. The message ends with "Your call."</p>
 <p>The evening command pulls in my training, my Oura numbers and what I worked on, then asks four questions. How did the body feel, one thing that went well, one thing on my mind and a free write. It writes one journal row for the day. A capture command adds a timestamped thought to that same journal whenever I have one, and there are commands for my reading log and for a weekly review of the last full week.</p>
 <p>The part that got redone was film logging. I used to log films in a Notion database, and that database got deleted around May. So I rewrote the command to log to Letterboxd through my signed in Chrome window, and my site's Recently Watched grid picks the film up within six hours. If Oura's script ever fails, the morning command was built not to give up. It asks me for my readiness and keeps going.</p>
 <p>The boring part is keeping the Notion databases tidy. The fun part is logging a movie from the terminal and watching it appear on my website.</p>

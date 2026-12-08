@@ -8,6 +8,8 @@ on:
       - 'writeups/**'
       - scripts/build_projects.py
       - requirements.txt
+      - 'tests/**'
+      - .github/workflows/projects.yml
   workflow_dispatch:
 
 permissions:

@@ -201,6 +201,16 @@ class RenderWriteupTests(unittest.TestCase):
         self.assertIn(".status-badge--running", self.html)
         self.assertIn(".catalogue-github {", self.html.split("</style>")[0])
 
+    def test_facts_strip_is_escaped(self):
+        p = Project(slug="x", name="A & B <c>", one_liner="q", status="done", started="2026-01",
+                    stack=("C<>&",), repo="https://example.com/?a=1&b=2", writeup=True,
+                    thumb=None, thumb_alt=None, featured=False)
+        html = render_writeup(p, "<p>x</p>")
+        self.assertIn("A &amp; B &lt;c&gt;", html)
+        self.assertIn("C&lt;&gt;&amp;", html)
+        self.assertIn("a=1&amp;b=2", html)
+        self.assertNotIn("C<>&", html)
+
     def test_no_repo_omits_repo_link(self):
         beta = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")[1]
         self.assertNotIn('class="catalogue-github"', render_writeup(beta, "<p>x</p>"))

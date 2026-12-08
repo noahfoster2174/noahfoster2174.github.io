@@ -1,6 +1,6 @@
 Notion is where I keep the structure of my life. The point of the Claude Code commands on top of it is that I type a slash command and the record gets written, instead of opening Notion and filling in fields. It's on version 2.0.
 
-The morning brief was built to be one message of 12 lines or fewer. The brief gives me my Oura readiness, today's calendar and my top priority, which is the next action on the highest priority active project in my Notion Projects database. The sleep part is gated, so a readiness of 80 or more is green and anything under 50 means rest. It flags what it sees and never overrides me. The message ends with "Your call."
+The morning brief was built to be one message of 12 lines or fewer. The brief gives me my Oura readiness, today's calendar and my top priority, which is the next action on whatever project I've marked highest priority in Notion. The sleep part is gated, so a readiness of 80 or more is green and anything under 50 means rest. It flags what it sees and never overrides me. The message ends with "Your call."
 
 The evening command pulls in my training, my Oura numbers and what I worked on, then asks four questions. How did the body feel, one thing that went well, one thing on my mind and a free write. It writes one journal row for the day. A capture command adds a timestamped thought to that same journal whenever I have one, and there are commands for my reading log and for a weekly review of the last full week.
 

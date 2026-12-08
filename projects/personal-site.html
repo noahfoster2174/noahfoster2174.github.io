@@ -76,7 +76,8 @@
     .writeup { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem; }
     .writeup-back { display: inline-block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
     .writeup-back:hover { color: var(--accent); }
-    .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; }
+    .writeup-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; overflow-wrap: anywhere; }
+    @media (max-width: 600px) { .writeup-title { font-size: 1.7rem; } }
     .writeup-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 2.5rem; font-size: .85rem; color: var(--muted); }
     .pill { font-size: .75rem; padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 9999px; color: var(--muted); }
     .writeup-body p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; }
@@ -120,10 +121,10 @@
       </div>
       <div class="writeup-body">
 <p>This site started in 2019 as a college project. In February I had Claude redesign it into something cleaner and more editorial, with room to grow into a place for my projects.</p>
-<p>The site does a few things by itself now. Every six hours a workflow pulls my latest runs from Strava and feeds the weekly mileage graph. Another does the same for the films I log on Letterboxd, and a third for my GitHub commit activity, counting only commits I wrote. On Mondays and Thursdays a health check loads every page and makes GitHub email me if one isn't loading, if a data file is broken or if the Strava data is more than a week old. The funny number is that of the 234 commits in the repo, 163 come from those bots.</p>
+<p>The site does a few things by itself now. Every six hours a workflow pulls my latest runs from Strava and feeds the weekly mileage graph. Another does the same for the films I log on Letterboxd, and a third for my GitHub commit activity, counting only commits I wrote. On Mondays and Thursdays a health check loads every page and makes GitHub email me if one isn't loading, if a data file is broken or if the Strava data is more than a week old. The funny part is that most of the commits in the repo come from those bots, not me.</p>
 <p>Building it was mostly a series of changing my mind. The first palette was red on white, and in February I swapped it for forest green and cream. The homepage went from a split screen with stats to a plain intro and then to a title card with my name and links. I made that call myself, and the repo notes now tell Claude not to add self-description back. The Letterboxd feed broke too. It leaned on a free public proxy that died, so we replaced it with a small pipeline that writes the data to a file the site reads. I also caught a mileage average that wasn't honest and fixed it.</p>
 <p>The boring part is the date handling. Strava stamps local times with a fake Z at the end, so I read the date as a string instead of letting JavaScript parse it and shift a run to the wrong day. The fun part is the green curtain that slides across when you change pages.</p>
-<p>It's hosted on GitHub Pages, and it's plain HTML, CSS and JavaScript with no frameworks or build tools. The data scripts are Python and stick to the standard library. Right now I'm moving the project list into one data file, so the projects page can be generated from it instead of edited by hand.</p>
+<p>It's hosted on GitHub Pages, and it's plain HTML, CSS and JavaScript with no frameworks or build tools. The data scripts are Python and stick to the standard library. The project list now lives in one data file, and the projects page and these write-ups are generated from it instead of edited by hand.</p>
       </div>
     </article>
   </main>
