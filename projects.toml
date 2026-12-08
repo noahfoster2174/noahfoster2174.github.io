@@ -40,7 +40,7 @@ one_liner = "Sends me gameday and waiver emails and builds draft boards for my t
 status = "running"
 started = "2026-09"
 stack = ["Python", "uv", "GitHub Actions", "Node"]
-writeup = false
+writeup = true
 featured = true
 
 [[project]]
