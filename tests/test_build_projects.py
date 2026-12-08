@@ -73,8 +73,12 @@ stack = ["Docker"]
 """
 
 
-def write_tmp(text):
-    path = Path(tempfile.mkdtemp()) / "projects.toml"
+_TMP = tempfile.TemporaryDirectory()
+unittest.addModuleCleanup(_TMP.cleanup)
+
+
+def write_tmp(text, name="projects.toml"):
+    path = Path(tempfile.mkdtemp(dir=_TMP.name)) / name
     path.write_text(text, encoding="utf-8")
     return path
 
@@ -104,6 +108,24 @@ class LoadProjectsTests(unittest.TestCase):
             load_projects(write_tmp(NO_ONE_LINER_TOML), FIXTURES / "writeups")
 
 
+    def test_slug_must_be_lowercase_url_safe(self):
+        toml = NO_ONE_LINER_TOML.replace('slug = "beta"', 'slug = "Bad Slug"').replace(
+            'status =', 'one_liner = "x"\nstatus =')
+        with self.assertRaisesRegex(ProjectsError, "Bad Slug"):
+            load_projects(write_tmp(toml), FIXTURES / "writeups")
+
+    def test_started_rejects_trailing_newline(self):
+        toml = BAD_STATUS_TOML.replace("sleeping", "paused").replace(
+            '"2026-03"', '"2026-03\\n"')
+        with self.assertRaisesRegex(ProjectsError, "started"):
+            load_projects(write_tmp(toml), FIXTURES / "writeups")
+
+    def test_no_project_tables_fails(self):
+        toml = BAD_STATUS_TOML.replace("[[project]]", "[[projects]]")
+        with self.assertRaisesRegex(ProjectsError, r"no \[\[project\]\]"):
+            load_projects(write_tmp(toml), FIXTURES / "writeups")
+
+
 class RenderCatalogueTests(unittest.TestCase):
     def setUp(self):
         self.html = render_catalogue(load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups"))
@@ -128,13 +150,27 @@ class RenderCatalogueTests(unittest.TestCase):
         self.assertIn('href="https://github.com/noahfoster2174/alpha"', self.html)
         self.assertEqual(self.html.count('class="catalogue-github"'), 1)
 
+    def test_thumb_alt_used_when_set_else_name(self):
+        self.assertIn('alt="Alpha homepage"', self.html)
+        p = Project(slug="x", name="Xname", one_liner="q", status="done", started="2026-01",
+                    stack=(), repo=None, writeup=False, thumb="a.png", thumb_alt=None, featured=False)
+        self.assertIn('alt="Xname"', render_catalogue([p]))
+
+    def test_unknown_status_raises_projects_error(self):
+        p = Project(slug="x", name="X", one_liner="q", status="bogus", started="2026-01",
+                    stack=(), repo=None, writeup=False, thumb=None, thumb_alt=None, featured=False)
+        with self.assertRaisesRegex(ProjectsError, "bogus"):
+            render_catalogue([p])
+        with self.assertRaisesRegex(ProjectsError, "bogus"):
+            render_writeup(p, "<p>x</p>")
+
     def test_deterministic(self):
         again = render_catalogue(load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups"))
         self.assertEqual(self.html, again)
 
     def test_escapes_text_fields(self):
         p = Project(slug="x", name="A & B <c>", one_liner="q", status="done", started="2026-01",
-                    stack=(), repo=None, writeup=False, thumb=None, featured=False)
+                    stack=(), repo=None, writeup=False, thumb=None, thumb_alt=None, featured=False)
         self.assertIn("A &amp; B &lt;c&gt;", render_catalogue([p]))
 
 
@@ -179,7 +215,7 @@ class ReadmeTests(unittest.TestCase):
 
     def test_no_repo_links_to_writeup_page(self):
         p = Project(slug="gamma", name="Gamma", one_liner="g", status="done", started="2026-01",
-                    stack=(), repo=None, writeup=True, thumb=None, featured=True)
+                    stack=(), repo=None, writeup=True, thumb=None, thumb_alt=None, featured=True)
         self.assertIn("(https://noahfoster2174.github.io/projects/gamma.html)", render_readme_section([p]))
 
     def test_update_replaces_between_markers_and_reports_change(self):
@@ -191,6 +227,14 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn("## Links", text)
         self.assertFalse(update_readme(path, projects))
 
+    def test_crlf_readme_keeps_untouched_lines(self):
+        path = write_tmp("# Me\r\n\r\n<!-- projects:start -->\r\nold\r\n<!-- projects:end -->\r\n\r\n## Links\r\n", "README.md")
+        projects = load_projects(FIXTURES / "projects.toml", FIXTURES / "writeups")
+        self.assertTrue(update_readme(path, projects))
+        raw = path.read_bytes()
+        self.assertTrue(raw.startswith(b"# Me\r\n\r\n<!-- projects:start -->"))
+        self.assertTrue(raw.endswith(b"<!-- projects:end -->\r\n\r\n## Links\r\n"))
+
     def test_missing_markers_fail_naming_path(self):
         path = write_tmp("# Me\n")
         with self.assertRaisesRegex(ProjectsError, str(path)):
@@ -199,7 +243,9 @@ class ReadmeTests(unittest.TestCase):
 
 class BuildTests(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp())
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
         shutil.copy(FIXTURES / "projects.toml", self.root / "projects.toml")
         shutil.copytree(FIXTURES / "writeups", self.root / "writeups")
 
@@ -225,6 +271,15 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(main(["--root", str(self.root), "--check"]), 1)
         self.assertEqual(main(["--root", str(self.root)]), 0)
         self.assertEqual(main(["--root", str(self.root), "--check"]), 0)
+
+    def test_check_mode_with_crlf_readme_does_not_rewrite_it(self):
+        readme = self.root / "README.md"
+        readme.write_bytes(b"# Me\r\n<!-- projects:start -->\r\n<!-- projects:end -->\r\n")
+        main(["--root", str(self.root), "--readme", str(readme)])
+        before = readme.read_bytes()
+        self.assertIn(b"\r\n", before)
+        self.assertEqual(main(["--root", str(self.root), "--readme", str(readme), "--check"]), 0)
+        self.assertEqual(readme.read_bytes(), before)
 
     def test_validation_error_exits_2_with_message(self):
         (self.root / "projects.toml").write_text(BAD_STATUS_TOML)

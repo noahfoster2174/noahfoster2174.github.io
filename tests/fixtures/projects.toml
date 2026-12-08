@@ -8,6 +8,8 @@ stack = ["Python", "SQLite"]
 repo = "https://github.com/noahfoster2174/alpha"
 writeup = true
 featured = true
+thumb = "assets/projects/x.png"
+thumb_alt = "Alpha homepage"
 
 [[project]]
 slug = "beta"

@@ -2,11 +2,15 @@
 """Build the projects portfolio pages from projects.toml.
 
 Reads projects.toml (one [[project]] table per project) and the optional
-writeups/<slug>.md files. This module currently holds the data layer only:
-it loads and validates the project list and renders the catalogue page, failing loudly with ProjectsError
-so a typo never ships as a half-rendered page.
+writeups/<slug>.md files. The module loads and validates the project list,
+renders the catalogue page (projects.html) and one write-up page per project
+with writeup = true (projects/<slug>.html), regenerates the featured-projects
+section of the profile README, and exposes a CLI (build, --check) that also
+removes stale projects/*.html pages. Everything fails loudly with
+ProjectsError so a typo never ships as a half-rendered page.
 
-Test locally: python3 -m unittest discover -s tests -v
+Run locally: .venv/bin/python scripts/build_projects.py [--readme PATH] [--check]
+Test locally: .venv/bin/python -m unittest discover -s tests -v
 """
 import argparse
 import html
@@ -23,7 +27,8 @@ STATUS_LABELS = {
     "paused": "Paused",
 }
 REQUIRED = ("slug", "name", "one_liner", "status", "started", "stack")
-STARTED_RE = re.compile(r"^\d{4}-\d{2}$")
+STARTED_RE = re.compile(r"\d{4}-\d{2}")
+SLUG_RE = re.compile(r"[a-z0-9-]+")
 
 
 class ProjectsError(Exception):
@@ -41,6 +46,7 @@ class Project:
     repo: str | None
     writeup: bool
     thumb: str | None
+    thumb_alt: str | None
     featured: bool
 
 
@@ -51,14 +57,21 @@ def load_projects(toml_path: Path, writeups_dir: Path) -> list[Project]:
         except tomllib.TOMLDecodeError as e:
             raise ProjectsError(f"{toml_path}: invalid TOML: {e}") from e
 
+    raw_projects = data.get("project", [])
+    if not raw_projects:
+        raise ProjectsError(f"{toml_path}: no [[project]] tables found")
     projects = []
     seen = set()
-    for i, raw in enumerate(data.get("project", [])):
+    for i, raw in enumerate(raw_projects):
         label = raw.get("slug") or f"#{i + 1}"
         for key in REQUIRED:
             if key not in raw:
                 raise ProjectsError(f"project {label}: missing required field '{key}'")
         slug = raw["slug"]
+        if not isinstance(slug, str) or not SLUG_RE.fullmatch(slug):
+            raise ProjectsError(
+                f"project {slug!r}: slug must match [a-z0-9-]+ (lowercase letters, digits, hyphens)"
+            )
         if slug in seen:
             raise ProjectsError(f"duplicate slug '{slug}'")
         seen.add(slug)
@@ -67,7 +80,7 @@ def load_projects(toml_path: Path, writeups_dir: Path) -> list[Project]:
                 f"project {slug}: unknown status '{raw['status']}' "
                 f"(expected one of {', '.join(STATUS_LABELS)})"
             )
-        if not STARTED_RE.match(str(raw["started"])):
+        if not STARTED_RE.fullmatch(str(raw["started"])):
             raise ProjectsError(
                 f"project {slug}: started '{raw['started']}' must look like YYYY-MM"
             )
@@ -87,6 +100,7 @@ def load_projects(toml_path: Path, writeups_dir: Path) -> list[Project]:
                 repo=raw.get("repo"),
                 writeup=writeup,
                 thumb=raw.get("thumb"),
+                thumb_alt=raw.get("thumb_alt"),
                 featured=raw.get("featured", False),
             )
         )
@@ -325,6 +339,16 @@ def page_shell(
 """
 
 
+def _status_label(p: Project) -> str:
+    try:
+        return STATUS_LABELS[p.status]
+    except KeyError:
+        raise ProjectsError(
+            f"project {p.slug}: unknown status '{p.status}' "
+            f"(expected one of {', '.join(STATUS_LABELS)})"
+        ) from None
+
+
 def _catalogue_item(number: int, p: Project) -> str:
     e = html.escape
     classes = "catalogue-item" + (" catalogue-item--thumb" if p.thumb else "")
@@ -341,14 +365,14 @@ def _catalogue_item(number: int, p: Project) -> str:
     meta = "\n".join(
         [
             f'                <span class="status-badge status-badge--{p.status}">'
-            f"{STATUS_LABELS[p.status]}</span>"
+            f"{_status_label(p)}</span>"
         ]
         + [f"                {link}" for link in links]
     )
     thumb = ""
     if p.thumb:
         thumb = (
-            f'\n            <img src="{e(p.thumb)}" alt="{e(p.name)}" '
+            f'\n            <img src="{e(p.thumb)}" alt="{e(p.thumb_alt or p.name)}" '
             f'class="catalogue-thumb" loading="lazy" />'
         )
     return f"""          <li id="{e(p.slug)}" class="{classes} fade-in" data-status="{p.status}">
@@ -419,7 +443,7 @@ def render_writeup(project: Project, body_html: str) -> str:
     e = html.escape
     facts = [
         f'<span class="status-badge status-badge--{project.status}">'
-        f"{STATUS_LABELS[project.status]}</span>",
+        f"{_status_label(project)}</span>",
         f"<span>Started {e(project.started)}</span>",
     ]
     facts += [f'<span class="pill">{e(item)}</span>' for item in project.stack]
@@ -482,11 +506,13 @@ def _splice_readme(readme_path: Path, text: str, projects: list[Project]) -> str
 
 def update_readme(readme_path: Path, projects: list[Project]) -> bool:
     """Replace the text between the markers; return True if the file changed."""
-    text = readme_path.read_text(encoding="utf-8")
+    with open(readme_path, encoding="utf-8", newline="") as f:
+        text = f.read()
     new_text = _splice_readme(readme_path, text, projects)
     if new_text == text:
         return False
-    readme_path.write_text(new_text, encoding="utf-8")
+    with open(readme_path, "w", encoding="utf-8", newline="") as f:
+        f.write(new_text)
     return True
 
 
@@ -507,7 +533,8 @@ def _plan(root: Path, readme: Path | None):
     if pages_dir.is_dir():
         stale = sorted(f for f in pages_dir.glob("*.html") if f.stem not in slugs)
     if readme is not None:
-        text = readme.read_text(encoding="utf-8")
+        with open(readme, encoding="utf-8", newline="") as f:
+            text = f.read()
         outputs[readme] = _splice_readme(readme, text, projects)
     return outputs, stale
 
@@ -526,7 +553,9 @@ def build(root: Path, readme: Path | None) -> list[Path]:
         if not _differs(path, text):
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
+        # newline="" leaves a CRLF README's untouched lines as they were.
+        newline = "" if path == readme else "\n"
+        path.write_text(text, encoding="utf-8", newline=newline)
         changed.append(path)
     for path in stale:
         path.unlink()
