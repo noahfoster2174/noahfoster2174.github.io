@@ -50,7 +50,7 @@ one_liner = "Projects points, rebounds, assists and made threes for every NBA pl
 status = "paused"
 started = "2026-07"
 stack = ["Python", "uv", "pandas", "launchd"]
-writeup = false
+writeup = true
 featured = false
 
 [[project]]
