@@ -1,0 +1,115 @@
+[[project]]
+slug = "gmail-cleanup"
+name = "Gmail Cleanup"
+one_liner = "Sorts my inbox every day and asks before it unsubscribes me from anything."
+status = "running"
+started = "2026-07"
+stack = ["Python", "Gmail API", "SQLite", "GitHub Actions", "Playwright"]
+repo = "https://github.com/noahfoster2174/gmail-inbox-automation"
+writeup = false
+featured = true
+
+[[project]]
+slug = "reelz"
+name = "Reelz"
+one_liner = "Searches, downloads and tracks movies on my Mac, with a chat tab that knows my library."
+status = "running"
+started = "2026-07"
+stack = ["Docker", "Radarr", "Python", "Ollama"]
+repo = "https://github.com/noahfoster2174/media-stack"
+writeup = false
+featured = true
+
+[[project]]
+slug = "personal-site"
+name = "noahfoster2174.github.io"
+one_liner = "My personal site in plain HTML, with my runs, films and commits refreshed every six hours."
+status = "running"
+started = "2026-02"
+stack = ["HTML", "CSS", "JavaScript", "GitHub Pages", "GitHub Actions"]
+repo = "https://github.com/noahfoster2174/noahfoster2174.github.io"
+writeup = false
+thumb = "assets/projects/site.png"
+thumb_alt = "Homepage of this site"
+featured = true
+
+[[project]]
+slug = "fantasy-football"
+name = "Fantasy Football Assistant"
+one_liner = "Sends me gameday and waiver emails and builds draft boards for my three ESPN leagues."
+status = "running"
+started = "2026-09"
+stack = ["Python", "uv", "GitHub Actions", "Node"]
+writeup = false
+featured = true
+
+[[project]]
+slug = "pregame"
+name = "pregame"
+one_liner = "Projects points, rebounds, assists and made threes for every NBA player and writes me a report each morning."
+status = "paused"
+started = "2026-07"
+stack = ["Python", "uv", "pandas", "launchd"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "movie-scanner"
+name = "Movie Scanner"
+one_liner = "Watches New York screening sites and my email, then requests free tickets and messages me on Telegram."
+status = "running"
+started = "2026-10"
+stack = ["Bun", "TypeScript", "SQLite", "Playwright", "Telegram"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "nyrr-plus-one"
+name = "NYRR Plus One"
+one_liner = "Watches four NYRR volunteer events for a reopened slot and signs me up the moment one appears."
+status = "running"
+started = "2026-11"
+stack = ["Bun", "TypeScript", "Playwright", "Telegram"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "mamas-table-watcher"
+name = "Mama's Table Watcher"
+one_liner = "Alerts both our phones when a table for two opens at Mama's Fish House, and I book it."
+status = "building"
+started = "2026-12"
+stack = ["Python", "GitHub Actions", "ntfy"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "hyrox-watcher"
+name = "Hyrox 2027 Watcher"
+one_liner = "Watches HYROX pages and ticket trackers for New York 2027 tickets and alerts both our phones."
+status = "building"
+started = "2026-12"
+stack = ["Python", "uv", "SQLite", "Playwright", "ntfy"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "life-os"
+name = "Life OS"
+one_liner = "A Notion system that writes me a morning brief with readiness, today's workout and my calendar."
+status = "running"
+started = "2026-05"
+stack = ["Notion", "Claude Code", "Python", "Google Calendar", "Oura"]
+writeup = false
+featured = false
+
+[[project]]
+slug = "meal-planner"
+name = "Meal Planner"
+one_liner = "A shared meal planner that suggests dinners from our cravings and builds the shopping list."
+status = "paused"
+started = "2026-03"
+stack = ["Python", "FastAPI", "SQLite", "React", "TypeScript"]
+repo = "https://github.com/noahfoster2174/meal-planner"
+writeup = false
+featured = false

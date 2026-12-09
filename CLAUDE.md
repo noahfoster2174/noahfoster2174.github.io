@@ -9,7 +9,8 @@ Portfolio website. Static site hosted on GitHub Pages.
   - strava.yml (:00 every 6h) → strava.json (last 5 runs) + strava-history.json (full run history via scripts/strava_sync.py)
   - letterboxd.yml (:30 every 6h) → letterboxd.json (parses public Letterboxd RSS, user noahfoster, no secrets)
   - github.yml (:45 every 6h) → github.json (recent Noah-authored commits per repo via scripts/build_github_json.py; bot commits excluded)
-- GitHub Actions health check: health.yml (Mon+Thu) fails loudly → GitHub emails Noah when pages aren't 200, JSON is invalid, or strava.json commit age > 7 days. Forced-failure test: dispatch with max_age_days=0.
+  - projects.yml (on push) → projects.html from projects.toml via scripts/build_projects.py; optional per-project write-ups (writeups/<slug>.md → projects/<slug>.html) exist in the generator but every project is writeup = false (Noah's call 2026-12-09: catalogue only, detailed write-ups stay private). markdown==3.11.4 is build-time only.
+- GitHub Actions health check: health.yml (Mon+Thu) fails loudly → GitHub emails Noah when pages aren't 200, JSON is invalid, strava.json commit age > 7 days, or a project write-up / repo link in projects.toml is not HTTP 200. Forced-failure test: dispatch with max_age_days=0.
 
 ## External Integrations
 - Strava API (athlete 129221305)
@@ -18,7 +19,8 @@ Portfolio website. Static site hosted on GitHub Pages.
 ## Pages
 - index.html    — title card only: name + links, no copy at all (Noah's explicit call 2026-07-13; do not add self-description, stats, or features here)
 - about.html    — stat blocks (day job / based / live weekly miles / now ticker), experience timeline, skills — no bio paragraphs, Noah's call 2026-07-13
-- projects.html — project cards
+- projects.html — generated; edit projects.toml
+- projects/<slug>.html — generated write-ups, only for projects with writeup = true (none today; the private drafts live outside the repo)
 - feed.html    — Strava training graph + Currently Building + Letterboxd films (safe DOM rendering, no innerHTML)
 - strava.json   — cached Strava data (auto-updated by GitHub Actions)
 
@@ -48,6 +50,10 @@ Needs:
 
 ## Docs
 Design history and planning iterations live in Noze: projects/personal-site/docs/
+Portfolio spec and plan: docs/superpowers/ (gitignored, local)
+
+## Dev environment
+The projects generator needs the `markdown` package. System Python blocks pip (PEP 668), so locally use a project venv (`.venv/`, gitignored): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then run `.venv/bin/python scripts/build_projects.py` and `.venv/bin/python -m unittest discover -s tests -v`. The Action uses plain `python3 -m pip install` on ubuntu-latest.
 
 ## GitHub
 Repo: github.com/noahfoster2174/noahfoster2174.github.io (public)
