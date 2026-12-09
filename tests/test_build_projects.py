@@ -8,7 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from build_projects import (  # noqa: E402
+from build_projects import (
+    STATUS_LABELS,  # noqa: E402
     GENERATED_COMMENT,
     Project,
     ProjectsError,
@@ -138,6 +139,10 @@ class RenderCatalogueTests(unittest.TestCase):
         self.assertIn('<span class="catalogue-num" aria-hidden="true">01</span>', self.html)
         self.assertIn('<span class="catalogue-num" aria-hidden="true">02</span>', self.html)
 
+    def test_retired_status_has_label_and_badge_style(self):
+        self.assertEqual(STATUS_LABELS["retired"], "Retired")
+        self.assertIn(".status-badge--retired", self.html)
+
     def test_status_badges_use_four_classes_and_labels(self):
         self.assertIn('class="status-badge status-badge--running">Running<', self.html)
         self.assertIn('class="status-badge status-badge--paused">Paused<', self.html)
@@ -145,6 +150,10 @@ class RenderCatalogueTests(unittest.TestCase):
     def test_writeup_link_only_when_writeup_true(self):
         self.assertIn('href="projects/alpha.html"', self.html)
         self.assertNotIn('href="projects/beta.html"', self.html)
+
+    def test_stack_pills_listed_on_each_card(self):
+        self.assertIn('<li class="pill">SQLite</li>', self.html)
+        self.assertIn('<li class="pill">Docker</li>', self.html)
 
     def test_repo_link_only_when_repo_set(self):
         self.assertIn('href="https://github.com/noahfoster2174/alpha"', self.html)

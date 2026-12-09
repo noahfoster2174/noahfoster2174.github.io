@@ -25,6 +25,7 @@ STATUS_LABELS = {
     "building": "Building",
     "done": "Done",
     "paused": "Paused",
+    "retired": "Retired",
 }
 REQUIRED = ("slug", "name", "one_liner", "status", "started", "stack")
 STARTED_RE = re.compile(r"\d{4}-\d{2}")
@@ -167,6 +168,7 @@ SHARED_CSS = r"""    *, *::before, *::after { box-sizing: border-box; margin: 0;
     .status-badge--building { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .status-badge--done { background: var(--dark); color: var(--light-text); }
     .status-badge--paused { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+    .status-badge--retired { background: transparent; color: var(--muted); border: 1px solid var(--border); }
     .catalogue-github { font-size: 0.75rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
     .catalogue-github:hover { color: var(--accent); }"""
 
@@ -203,6 +205,8 @@ CATALOGUE_CSS = r"""    /* ── Catalogue ── */
     }
     .catalogue-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.6rem; line-height: 1.6; }
     .catalogue-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .catalogue-stack { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; padding: 0; }
+    .catalogue-stack .pill { font-size: 0.72rem; padding: 0.15rem 0.55rem; border: 1px solid var(--border); border-radius: 9999px; color: var(--muted); background: transparent; }
     .catalogue-readmore { font-size: 0.75rem; color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
     .catalogue-readmore:hover { color: var(--accent); }
     /* Optional thumbnail column — only on items that have a real screenshot */
@@ -370,6 +374,7 @@ def _catalogue_item(number: int, p: Project) -> str:
         ]
         + [f"                {link}" for link in links]
     )
+    stack = "\n".join(f'                <li class="pill">{e(item)}</li>' for item in p.stack)
     thumb = ""
     if p.thumb:
         thumb = (
@@ -381,6 +386,9 @@ def _catalogue_item(number: int, p: Project) -> str:
             <div class="catalogue-body">
               <h3 class="catalogue-title">{e(p.name)}</h3>
               <p class="catalogue-desc">{e(p.one_liner)}</p>
+              <ul class="catalogue-stack" aria-label="Built with">
+{stack}
+              </ul>
               <div class="catalogue-meta">
 {meta}
               </div>

@@ -9,7 +9,7 @@ Portfolio website. Static site hosted on GitHub Pages.
   - strava.yml (:00 every 6h) → strava.json (last 5 runs) + strava-history.json (full run history via scripts/strava_sync.py)
   - letterboxd.yml (:30 every 6h) → letterboxd.json (parses public Letterboxd RSS, user noahfoster, no secrets)
   - github.yml (:45 every 6h) → github.json (recent Noah-authored commits per repo via scripts/build_github_json.py; bot commits excluded)
-  - projects.yml (on push) → projects.html from projects.toml via scripts/build_projects.py; optional per-project write-ups (writeups/<slug>.md → projects/<slug>.html) exist in the generator but every project is writeup = false (Noah's call 2026-12-09: catalogue only, detailed write-ups stay private). markdown==3.11.4 is build-time only.
+  - projects.yml (on push) → projects.html from projects.toml via scripts/build_projects.py. projects.toml itself is generated: the private master list is ~/projects-inventory.toml (outside the repo, has a `public` flag per project); `python3 scripts/sync_inventory.py` copies the public entries in. Cards show one-liner, stack pills, status badge (running/building/done/paused/retired), GitHub link when a public repo exists; optional per-project write-ups (writeups/<slug>.md → projects/<slug>.html) exist in the generator but every project is writeup = false (Noah's call 2026-12-09: catalogue only, detailed write-ups stay private). markdown==3.11.4 is build-time only.
 - GitHub Actions health check: health.yml (Mon+Thu) fails loudly → GitHub emails Noah when pages aren't 200, JSON is invalid, strava.json commit age > 7 days, or a project write-up / repo link in projects.toml is not HTTP 200. Forced-failure test: dispatch with max_age_days=0.
 
 ## External Integrations
@@ -19,7 +19,7 @@ Portfolio website. Static site hosted on GitHub Pages.
 ## Pages
 - index.html    — title card only: name + links, no copy at all (Noah's explicit call 2026-07-13; do not add self-description, stats, or features here)
 - about.html    — stat blocks (day job / based / live weekly miles / now ticker), experience timeline, skills — no bio paragraphs, Noah's call 2026-07-13
-- projects.html — generated; edit projects.toml
+- projects.html — generated; edit ~/projects-inventory.toml, run scripts/sync_inventory.py, then scripts/build_projects.py (projects.toml is itself generated)
 - projects/<slug>.html — generated write-ups, only for projects with writeup = true (none today; the private drafts live outside the repo)
 - feed.html    — Strava training graph + Currently Building + Letterboxd films (safe DOM rendering, no innerHTML)
 - strava.json   — cached Strava data (auto-updated by GitHub Actions)

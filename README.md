@@ -45,7 +45,7 @@ Recent films are cached in `letterboxd.json` by `.github/workflows/letterboxd.ym
 
 ## Projects pipeline
 
-`projects.toml` lists the projects; a project with `writeup = true` also needs `writeups/<slug>.md`. `scripts/build_projects.py` renders `projects.html` (and a page per write-up, if any), and `.github/workflows/projects.yml` runs the tests and then regenerates and commits them on push. The system Python blocks pip, so use a project venv locally:
+`projects.toml` lists the public projects. It is written by `scripts/sync_inventory.py` from a private inventory file kept outside the repo (`~/projects-inventory.toml`, one `[[project]]` per project with a `public` flag), so flipping a project public or private is a one-line change there. A project with `writeup = true` also needs `writeups/<slug>.md`. `scripts/build_projects.py` renders `projects.html` (and a page per write-up, if any), and `.github/workflows/projects.yml` runs the tests and then regenerates and commits them on push. The system Python blocks pip, so use a project venv locally:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
