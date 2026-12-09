@@ -1,0 +1,21 @@
+[[project]]
+slug = "alpha"
+name = "Alpha"
+one_liner = "The first fixture project."
+status = "running"
+started = "2026-07"
+stack = ["Python", "SQLite"]
+repo = "https://github.com/noahfoster2174/alpha"
+writeup = true
+featured = true
+thumb = "assets/projects/x.png"
+thumb_alt = "Alpha homepage"
+
+[[project]]
+slug = "beta"
+name = "Beta"
+one_liner = "The second fixture project."
+status = "paused"
+started = "2026-03"
+stack = ["Docker"]
+writeup = false
