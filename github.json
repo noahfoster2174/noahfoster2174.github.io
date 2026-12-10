@@ -1,5 +1,19 @@
 [
   {
+    "repo": "noahfoster2174.github.io",
+    "url": "https://github.com/noahfoster2174/noahfoster2174.github.io",
+    "last_commit": "2026-12-09T15:57:41Z",
+    "commits_30d": 2,
+    "latest": "feat(projects): stack pills on cards, private inventory sync, retired status"
+  },
+  {
+    "repo": "noahfoster2174",
+    "url": "https://github.com/noahfoster2174/noahfoster2174",
+    "last_commit": "2026-12-09T12:56:34Z",
+    "commits_30d": 2,
+    "latest": "Projects: link Fantasy Football to the site catalogue (no write-up page)"
+  },
+  {
     "repo": "gmail-inbox-automation",
     "url": "https://github.com/noahfoster2174/gmail-inbox-automation",
     "last_commit": "2026-12-01T12:51:51Z",
@@ -7,25 +21,11 @@
     "latest": "Gmail inbox automation v1.0"
   },
   {
-    "repo": "noahfoster2174.github.io",
-    "url": "https://github.com/noahfoster2174/noahfoster2174.github.io",
-    "last_commit": "2026-09-16T16:33:21Z",
-    "commits_30d": 3,
-    "latest": "restore: films section and letterboxd pipeline - Noah's logging now"
-  },
-  {
     "repo": "media-stack",
     "url": "https://github.com/noahfoster2174/media-stack",
     "last_commit": "2026-07-15T05:37:31Z",
     "commits_30d": 4,
     "latest": "Remove TMDB trending from chat context"
-  },
-  {
-    "repo": "noahfoster2174",
-    "url": "https://github.com/noahfoster2174/noahfoster2174",
-    "last_commit": "2026-07-13T13:46:34Z",
-    "commits_30d": 3,
-    "latest": "Profile: build things with Claude"
   },
   {
     "repo": "meal-planner",
