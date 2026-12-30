@@ -1,5 +1,13 @@
 [
   {
+    "name": "3 down",
+    "distance": 5099.9,
+    "moving_time": 1861,
+    "start_date_local": "2026-12-29T17:42:52Z",
+    "type": "Run",
+    "polyline": "}}jwFlppbMB?AEJKBQHO@UGgADgCBGCMDaC@ESUPH?EL]B[ASWQAMP@AgA?SMo@?[CQBo@J[Fc@@SDQCU@K@UBEASDeAAQ@]A_@D}@AgACYBYAY@S@y@Ck@Dm@?{@HEHBLA`@KH?RKr@Mj@CXIV?LEVADIBYAIBI@k@A[?e@Js@FgEBi@?}ABCB{@AiAHkGAE@IEaAOCAq@CO@MGS?i@FWCaAI_ACs@CK@MEUG}AMe@@e@CSGYC_@CiA{@mOAmACCGm@EcAKE?ECA@`@JZ@V@DNJ@`@D`@@XJl@?JNdA?lAFp@CTDZ@`AJtA?PBF?JJt@APD^LpBJf@CXLv@Df@AFBFBb@AVJl@@x@@NCXDHAPDR?x@Jp@@ZBXCn@BPBx@G`@@VMb@BRCnABRCL@RGPCf@BVCZ@|@A`@Ld@Cv@MrBBn@Cp@An@BJA^BBNEp@CPGL?HCPBHEJAJGNBDG^KNMR?NBJEf@C@EJCf@AHEH@LHRIL@XIj@AlIcAb@Bz@QTAVE@CHAtBWBGVt@NdCShAKRMZIJIRKd@Yp@Cd@IB?NMb@Wb@M^ANCBADEDEXKRM\\C@AVGBK\\CR@JGFEj@U^@NMj@FZADKJELUz@a@f@EJIZH\\Yx@WP[FGPQHe@OKB[COE]GkAHuBVE@EFSBIDS?MEOBOIMBYEaAPGAI@WJUDO@SEQ@o@L[?OFa@GS@ADI@m@Ha@TQ?_@Dk@Cu@RO@UFCx@D`@CTD^Ax@L`CGjABZ?d@G`@"
+  },
+  {
     "name": "10 up",
     "distance": 16239.3,
     "moving_time": 6069,
@@ -30,13 +38,5 @@
     "start_date_local": "2026-12-13T05:04:30Z",
     "type": "Run",
     "polyline": "ul}`Cnwlb]eAlD{@lESFSlAUxGq@~BcCfF}AhB}CjHqAtDm@jCwDbKeA|Dw@fAsDtC}AvBqF|C{FT}AL]PW?MMkCJa@UuAgBiEmGiBgE_A_A{ChCkAn@uEzEu@ZmBzAu@VmAeA[IeFdDQ\\i@VUMe@gAIy@vC}AfGmFj@WbAiA|@SvD{CjD}FTKTeAjFmLf@c@fCgAbGsBxCcB`EwCfByBf@Yt@KzEcDlCoCv@mAhBiExBuGx@kCf@wC|@_BdCuGhBoFV_A\\cCr@aACULFjAqCtCgJdBeEd@yBhAqCd@sBRsBEeAp@oApEiB`E}B~JwE~Ak@r@i@zH}DvG}Cn@g@n@EhB{@nA[bHqDhKwKnJmLfBiAbBgB`F{B`DeAtAw@Rf@^y@lBcApBi@fBkAfCiC|@qAPo@f@sGPeITaFV}CJQnA@vGx@bGlDzFvB|A|AfAr@tAZxI}@tFKhAKvIiD|@gAb@oBdAmBTObC_EZeAR_Ed@yBUgFLuBxB}RLaCM}EUuA_BqEyGiUoDoG}@uGUs@yF}EoG{AcBS{A@_Cf@gK|D{@h@{EfFyB`B{WuMYU@g@tFqNlCsFr@eCbBaEVaBCqBHWo@sBmImJqEqEoCyBmAq@KW_@?AeA@l@QNyEuA_Di@_IgA{F_@_CIYOF}AWmBTmBCaBNi@JwCz@gFBcA^aAf@cMpAiVvBiRpBaSRmFGmDgAoN}AwUmF{]y@{Q[wC{BoOaFeXu@mFsAkV_BqJuAmHc@aAM}BeAaF[uCMuF_@mBkAgDmGcOaCqEmB}JyA_KOkEXwFfBeGnCuER_Ai@}@kCyBuDgEuHaGmCgCeAoAaBuCcAeAmBy@gKmCcC}@s@m@o@iA]{BE}BV_Bn@{AlAeAtAg@jN[vAQjQeHTFz@~A~BbIrF~Ot@`DbAlGZbIj@nAx@t@Pl@C`@uBbEiJhPgA~EQhBGhERtCtDrThE|IzEdLhAlD\\bDNfFrA`Id@bBIFpEzVd@hEZxJ`@hFzEnWp@|D~BhQhArTdAbGzDbYxC~c@BxCWxEuC~XiA~JwBha@_@zIm@pRZNhCsAlAg@PBEKzAs@vQ_IrH{E`LyHR?lT~NhD~Df@nAfB~BpAdCpD~FbAnApNh]bAhIzB`Pd@xF~@fHbArJ`@nAfBhC~@rB^hBjIxWVrAHzFmChYHxFg@hCE~AI?LLGpA_AtBqCpDaBvEu@t@wCxAyEfB_AJ[n@qB|CuBlBwBhAiGx@kFdAiRdC"
-  },
-  {
-    "name": "Saturday Morning Run",
-    "distance": 1702.8,
-    "moving_time": 686,
-    "start_date_local": "2026-12-12T10:10:18Z",
-    "type": "Run",
-    "polyline": "ab{`Ct_ib]}@v@cAn@WTC?i@ZYJq@\\_@L_ClAE?IFmAf@EI?FACYVUJOEKHK@ED?Lu@Vs@\\G@SMMCAE?BMFADK?o@`@M?EHq@`@ADBC?ZC@QDCFm@\\E?i@VE?EJ}@j@E?gCpACCIDBBORG?EHMFEHI?KDOBM?QFm@Z_@NGF}Av@WRaAd@M@UPC?{@d@g@RE?AB@@E?_@XI?OD}@^"
   }
 ]
