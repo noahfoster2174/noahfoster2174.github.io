@@ -1,5 +1,13 @@
 [
   {
+    "name": "goodbye 2026!",
+    "distance": 11420.1,
+    "moving_time": 4021,
+    "start_date_local": "2026-12-31T11:20:30Z",
+    "type": "Run",
+    "polyline": "exjwFlvpbM`@If@Bt@U?i@`D_AxDeB|@UDKdBs@fA]JGTmAZQHSVEVS`@qAv@AXJMOf@Tt@E\\iBtCU\\Q`@IlAu@RGRDl@q@Xs@z@i@LK?OLChAcA~@k@Pa@VItAi@`Ai@pAe@fAaAnAoAj@KB]EYQCCHDD^YfBm@`@KLFHEZc@nBeAr@c@ZWHQd@E`BuAlAm@xEyC`LqHFG?M|A_Ah@w@VCb@a@VDHVXTt@?|Ae@PUBWTIZ]LB`@I`AIRH^ERPGGDMh@I|ABJQhAjAZbA~@dAdCxAn@j@`AjAtAz@x@VhC\\fBErC[bAB`APv@j@dCnCjCtAhC|BhA`Bj@dA`BhFxAjCzAjAtAVn@@ZEf@Wz@cATgAHQJgACa@L{@Ru@f@aAhAsA`@q@d@cAb@oA~@mAn@e@l@SxB@HGfANj@K`@O|@?j@IdAg@jCcCBIHFNCp@]pA[DInDp@n@@l@Kr@i@x@_ATc@AIb@q@Be@MeBWwAg@qAQU]u@sA_B}@_Cu@aD@[a@kCOqBw@aD{AgCiAqAcAq@{Am@_@Ym@SiAIcBJoG`C_AB{@Q[@_A^CCFIg@TcDzB{Ab@URQ?YZuAb@aBlAQ?YP]CYF{AG_B`@QA[Xc@DcAl@kCv@e@\\gAb@SN_C|Ci@pAa@nAi@|@i@h@}@^MBaBWiAb@c@Zu@?s@KwC}Ai@Kq@AKBALw@b@q@`Ae@bAOHgC`@gB\\YWKAWRSCKPgAJIAK]QGu@@cATYROh@UBYf@_@KMf@UXk@^GNc@NuB`B}@d@iA`AUDaBjA_@D[f@[Hk@f@gBbAo@n@MFW?k@d@s@Zc@b@WNQDMRQBOVe@Rg@h@iAh@_@d@gAl@gB~@q@XOPQFIPUFu@r@_C|Ag@Fc@TMRaAf@Sh@]NaAj@c@`@i@VQT]JeAx@W?WLaAr@[j@c@JeA|@m@RMVs@d@QCSLYt@SREZcBpAIBcASYTyBl@c@h@KXKFw@XYAq@Z_@F{@n@o@NMTm@b@cA\\k@AY^W?_@ZCFHTARc@x@e@d@q@\\aALc@Kk@?QG]Lq@CUGM@MMSAIIe@?mA]e@Iy@@Kg@D_BI]@OL?LT"
+  },
+  {
     "name": "5down\u00a1",
     "distance": 8679.2,
     "moving_time": 3115,
@@ -30,13 +38,5 @@
     "start_date_local": "2026-12-29T10:33:32Z",
     "type": "Run",
     "polyline": "w}jwFdmpbMMcAHeCCuD_A\\sBfCeAZsCZ{DKOXeE\\aCc@_@JiBKyCGaCPwAGq@Xs@n@uBrAa@@_@PsAE]OSLCtFOlDFj@IfBF`BUxDBfCCbGQ`A]f@gAjAWn@Md@PpBQtDDhAQvABdCEhCMtBJ~@`AxAnBrAHh@Ef@Tx@?\\O\\@|@rBdAtFdAt@XdCfBzAHd@b@H`@i@dByA|H@TpCfAr@gCf@mCn@wAVOj@`@nAf@cAlE_@~Bc@vAfCtAV?|BmJVy@\\SXC`@Pj@`@l@z@pAb@Zz@l@LbBbAFCFF?TQb@Ad@{BlJfCtAVFLUvA}Fn@oBhDl@MdAgCfKP?xBlA`BkG?KUP]MAO`@_B^eAbB^Ne@@Y^mA@y@n@yCVi@^IpHhCf@THRlA\\z@KjAx@|Ad@fDxA`Cl@l@^pB`@HLG|@YjAm@hEc@dBDd@l@B`Bf@rAJvA|@fAV`ChAl@N\\VHZ{@lB?ZrAx@tApBr@n@vAjCbAjApAdAj@dAr@n@pAlB`@VlDjECZ}@hBAX`Ab@xAvBjDdDTh@`AhAb@dAhAv@Rh@rAvA\\n@f@`@v@zAlAnAVd@bB`C^GpAPTWf@yAjA_ArCnCrBdC?VsF{GeDjDgAUe@LKEcDiEyCeDwDeFs@m@OaAa@eAGG_@F_@Oq@iAu@i@Ym@eCuCM[@Wz@gBmGaIwAmAw@k@AY_@y@_BoAIYm@i@cBwCaCsCEa@v@{AcEwBkAk@oAUgAaAQEa@N_C{@Ea@Ho@~@qERaBBg@MYuA_@yJ_EkCo@oDmBoCu@}CmAi@Vw@hC{@hA[bAe@|@e@D?YmD}AoCcAq@{AuF{B[s@uAo@a@_@O_@s@c@e@_A_C}@_CKSOY{@UWWCm@VgAM]Y_@o@_@W}@Jo@QiAs@e@AiA[wBqAcEwAOUEa@T_AEe@S]Fi@WQ?Wi@k@q@c@Mq@MOSLS_@Eg@FkBKe@BsBLsCGMLyBIu@?iDF{BLIvABp@_@?yCKc@TaBMg@@_CHsACgBHmAKkAZkBD_AIgBHaAGu@BgAHGEeCPcB|B@v@IzE_Dz@CpERbAMpCLLSh@PnE@fBYp@Pn@A`A[fCSn@_@LRJ@p@[hB_Cp@_@LNB`FJ?OlDDfASr@?RHDCfAZn@MD"
-  },
-  {
-    "name": "hometown stop",
-    "distance": 4230.1,
-    "moving_time": 1515,
-    "start_date_local": "2026-12-26T11:08:44Z",
-    "type": "Run",
-    "polyline": "{fnmFf_fsMCBA|ACJDj@Jr@JXBZFPBTNp@N|@?XJl@DFH\\HJJhA@tAKz@GdA?j@BXPt@NZRVPLVZLJTVx@jAHh@@VH\\V`@FDABFD?Fb@z@`@h@NDBJJJVz@\\j@^jA\\h@BZd@j@z@hB@LCRBDALT^GBG?ODGDU\\QLGCYe@C?IHGEIUe@m@Ug@IGOGMUAAEDCJOTEJ?\\@HBJTT\\d@BPL\\\\l@@R?\\C`@Sb@EPFDBA?KFGJCFKBMZUPc@LKFYPe@HEZCNc@`@MT?JCBGFWBCXITMPQ\\OB?RUL_@FGNCN\\BPRl@P`AP^Lh@JN?Fj@vAFVTf@JJHXFF@@BWh@]DGRKVAT?TBPFLHRDFJPR?KNc@LQPORUHSRWr@oAH??CBBA@Ta@FEVi@Za@`@s@n@yAFWXm@J]FGtA{DDSd@kAHa@Tq@JMTq@BMGIEO@Ut@uAj@y@pA{AFQX_@s@cAq@o@SQ_@Gg@Q_@?KA[?KEa@CWECB]Ao@GO@IGWAu@WSKQEs@c@s@y@MEOY_@][k@[[IMi@k@o@c@SEGGSG]Ii@?[EI@EDOCIKC[GK@UKuAGW_@mAAM[w@"
   }
 ]
